@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>校园快递自助取件核验系统</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>校园快递自助取件核验系统</h1>
+        <p class="subtitle">下班后也可自助核验取件，确保快递与身份信息匹配</p>
+      </header>
+
+      <section class="card" aria-labelledby="verify-title">
+        <h2 id="verify-title">学生取件核验</h2>
+        <form id="verify-form" autocomplete="off">
+          <label>
+            姓名
+            <input name="name" required placeholder="例如：张三" />
+          </label>
+          <label>
+            学号（后 6 位）
+            <input name="studentId" required pattern="\d{6}" maxlength="6" placeholder="例如：123456" />
+          </label>
+          <label>
+            手机号（后 4 位）
+            <input name="phoneLast4" required pattern="\d{4}" maxlength="4" placeholder="例如：8899" />
+          </label>
+          <label>
+            取件码
+            <input name="pickupCode" required placeholder="例如：PK202501" />
+          </label>
+          <button type="submit">立即核验并取件</button>
+        </form>
+        <div id="result" class="result" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="card" aria-labelledby="parcel-title">
+        <h2 id="parcel-title">待取快递列表（示例）</h2>
+        <p class="hint">演示环境下可使用以下快递数据进行测试（支持管理员新增后持久化到本机浏览器）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>姓名</th>
+                <th>学号后 6 位</th>
+                <th>手机后 4 位</th>
+                <th>取件码</th>
+                <th>状态</th>
+              </tr>
+            </thead>
+            <tbody id="parcel-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="admin-title">
+        <h2 id="admin-title">管理员新增快递</h2>
+        <form id="add-form" autocomplete="off">
+          <div class="grid">
+            <label>
+              姓名
+              <input name="name" required />
+            </label>
+            <label>
+              学号后 6 位
+              <input name="studentId" required pattern="\d{6}" maxlength="6" />
+            </label>
+            <label>
+              手机后 4 位
+              <input name="phoneLast4" required pattern="\d{4}" maxlength="4" />
+            </label>
+            <label>
+              取件码
+              <input name="pickupCode" required />
+            </label>
+          </div>
+          <button type="submit" class="secondary">新增快递</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
